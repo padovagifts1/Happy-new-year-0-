@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>هدية نبيلة 2027</title>
+<meta name="claude:search" content="هدية تفاعلية للسنة الجديدة 2027: قفل بباسوورد، ألعاب نارية، صندوق هدية، أمنيات للشهور، بلالين وكارت خربشة.">
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#1b1040;--deep:#2b175e;--gold:#ffd166;--rose:#ff6b9a;--mint:#5ee6c5;--ink:#fff6ea;box-sizing:border-box;padding-top:env(safe-area-inset-top,0);padding-bottom:env(safe-area-inset-bottom,0)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.8 Tajawal,Tahoma,sans-serif;text-align:center;overflow-x:hidden}
+h1,h2{font-family:'Aref Ruqaa',serif;color:var(--gold);margin:0 0 12px;line-height:1.5}
+h2{font-size:2rem}
+section{padding:48px 16px;max-width:620px;margin:auto;position:relative;z-index:1}
+button{font:700 1rem Tajawal,sans-serif;border:0;border-radius:99px;padding:10px 22px;background:var(--gold);color:var(--bg);cursor:pointer}
+button:focus-visible{outline:3px solid var(--mint)}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+#lock{min-height:90vh;display:flex;flex-direction:column;justify-content:center;align-items:center}
+#dots{font-size:2.4rem;letter-spacing:12px;direction:ltr;height:70px}
+#pad{display:grid;grid-template-columns:repeat(3,72px);gap:12px;direction:ltr}
+#pad button{height:72px;padding:0;font-size:1.6rem;background:var(--deep);color:var(--ink);border:2px solid var(--gold)}
+.shake{animation:sh .4s}@keyframes sh{25%{transform:translateX(12px)}75%{transform:translateX(-12px)}}
+#gift,[hidden]{display:none}#gift.on{display:block}
+#name{width:100%;height:240px;display:block}
+#box{font-size:8rem;background:none;padding:0;animation:wob 1.6s infinite}
+@keyframes wob{50%{transform:rotate(7deg) scale(1.06)}}
+.card{background:var(--deep);border:2px dashed var(--gold);border-radius:24px;padding:20px;min-height:90px;margin-top:16px}
+#months{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+#months button{background:var(--deep);color:var(--ink);border-radius:16px;padding:14px 4px}
+#months button.open{background:var(--mint);color:var(--bg)}
+#sky{height:320px;position:relative;overflow:hidden;border-radius:24px;background:var(--deep)}
+.bal{position:absolute;width:64px;height:80px;border-radius:50%;padding:0;font-size:1.5rem;animation:fl 3s ease-in-out infinite alternate}
+@keyframes fl{to{transform:translateY(-28px)}}
+#scratch{position:relative;border-radius:24px;overflow:hidden;background:var(--rose);color:var(--bg);height:190px;display:flex;align-items:center;justify-content:center;font-weight:700;padding:16px;font-size:1.25rem}
+#scratch canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<canvas id="fx"></canvas>
+<section id="lock">
+<h1>في هدية مستنياكي يا نبيلة 🎁</h1>
+<div>اكتبي الباسوورد. تلميح: السنة الجديدة ✨</div>
+<div id="dots" aria-live="polite">○○○○</div>
+<div id="pad"></div>
+</section>
+
+<main id="gift">
+<section>
+<canvas id="name" aria-label="نبيلة"></canvas>
+<h1>كل سنة وإنتِ طيبة، 2027 سنتك 🌟</h1>
+<p>دوسي في أي حتة وولّعي السما</p>
+<button id="music">🎵 شغّلي المزيكا</button>
+</section>
+<section>
+<h2>افتحي الصندوق</h2>
+<button id="box" aria-label="افتحي الصندوق">🎁</button>
+<div class="card" id="boxMsg">دوسي ٣ مرات على الصندوق</div>
+</section>
+<section>
+<h2>١٢ شهر، ١٢ أمنية</h2>
+<div id="months"></div>
+<div class="card" id="wish">اختاري شهر</div>
+</section>
+<section>
+<h2>فرقعي البلالين</h2>
+<div id="sky"></div>
+<div class="card" id="pop">كل بلونة جواها أمنية ليكي</div>
+</section>
+<section>
+<h2>برطمان الحظ</h2>
+<button id="jar" style="font-size:5rem;background:none">🫙</button>
+<div class="card" id="luck">هزّي البرطمان وشوفي حظك النهارده</div>
+</section>
+<section>
+<h2>اخربشي الكارت</h2>
+<div id="scratch"><span>يا نبيلة، أتمنى لكِ سنة سعيدة، وإنك تاخدي الماجستير بتفوق، وربنا يوفقك في كل خطوة. كل سنة وإنتِ طيبة 🎉</span><canvas></canvas></div>
+<p><button id="party">احتفلي يا نبيلة 🎆</button></p>
+</section>
+</main>
+<script>
+const $=s=>document.querySelector(s),C=['#ffd166','#ff6b9a','#5ee6c5','#fff6ea'],pick=a=>a[Math.random()*a.length|0];
+let AC,parts=[];
+function tone(f,d=.25,t=0){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain(),s=AC.currentTime+t;o.frequency.value=f;g.gain.setValueAtTime(.12,s);g.gain.exponentialRampToValueAtTime(.001,s+d);o.connect(g).connect(AC.destination);o.start(s);o.stop(s+d)}catch(e){}}
+const fx=$('#fx'),x=fx.getContext('2d');
+function size(){fx.width=innerWidth;fx.height=innerHeight}size();addEventListener('resize',size);
+function boom(px,py,n=50){const c=pick(C);for(let i=0;i<n;i++){const a=Math.random()*6.28,v=1+Math.random()*5;parts.push({x:px,y:py,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,c})}}
+(function loop(){x.clearRect(0,0,fx.width,fx.height);parts=parts.filter(p=>p.l>0);for(const p of parts){p.x+=p.vx;p.y+=p.vy;p.vy+=.06;p.l-=.015;x.globalAlpha=Math.max(p.l,0);x.fillStyle=p.c;x.fillRect(p.x,p.y,4,4)}requestAnimationFrame(loop)})();
+function party(){for(let i=0;i<7;i++)setTimeout(()=>{boom(Math.random()*innerWidth,Math.random()*innerHeight*.6,70);tone(300+i*90)},i*280)}
+
+let code='';
+[1,2,3,4,5,6,7,8,9,'⌫',0].forEach(k=>{const b=document.createElement('button');b.textContent=k;if(k===0)b.style.gridColumn=2;b.onclick=()=>press(k);$('#pad').append(b)});
+function press(k){if(code.length>3)return;code=k==='⌫'?code.slice(0,-1):code+k;tone(400+code.length*100,.12);$('#dots').textContent='●'.repeat(code.length)+'○'.repeat(4-code.length);
+if(code.length<4)return;
+if(code==='2027'){$('#lock').hidden=true;$('#gift').className='on';scrollTo(0,0);party();drawName();initScratch()}
+else{$('#dots').textContent='جربي تاني 🙈';$('#lock').classList.add('shake');setTimeout(()=>{code='';$('#dots').textContent='○○○○';$('#lock').classList.remove('shake')},900)}}
+addEventListener('keydown',e=>{if(!$('#lock').hidden&&/^\d$|Backspace/.test(e.key))press(e.key==='Backspace'?'⌫':+e.key)});
+
+async function drawName(){try{await document.fonts.load("700 100px 'Aref Ruqaa'",'نبيلة')}catch(e){}
+const c=$('#name'),g=c.getContext('2d'),w=c.width=c.clientWidth,h=c.height=240;
+g.font=`700 ${Math.min(w*.36,150)}px 'Aref Ruqaa',serif`;g.textAlign='center';g.textBaseline='middle';g.direction='rtl';g.fillText('نبيلة',w/2,h/2);
+const d=g.getImageData(0,0,w,h).data,pts=[];
+for(let y=0;y<h;y+=4)for(let i=0;i<w;i+=4)if(d[(y*w+i)*4+3]>128)pts.push({tx:i,ty:y,x:Math.random()*w,y:Math.random()*h,c:pick(C)});
+let t=0;(function f(){t++;g.clearRect(0,0,w,h);for(const p of pts){p.x+=(p.tx-p.x)*.04;p.y+=(p.ty-p.y)*.04;g.fillStyle=p.c;const s=Math.random()<.02?5:3;g.fillRect(p.x,p.y,s,s)}requestAnimationFrame(f)})()}
+
+addEventListener('pointerdown',e=>{if($('#gift').className&&!e.target.closest('button,#scratch'))boom(e.clientX,e.clientY)});
+
+let tune;$('#music').onclick=e=>{if(tune){clearInterval(tune);tune=0;e.target.textContent='🎵 شغّلي المزيكا';return}
+const n=[523,659,784,1047,784,659,587,698,880,698];let i=0;tune=setInterval(()=>tone(n[i++%n.length],.5),330);e.target.textContent='⏸ وقّفي المزيكا'};
+
+let taps=0;$('#box').onclick=e=>{taps++;tone(300+taps*150);const m=$('#boxMsg');
+if(taps<3)m.textContent=['قربتي... 👀','كمان مرة!'][taps-1];
+else{e.target.textContent='🎓';e.target.style.animation='none';m.textContent='هديتك: قبعة التخرج 🎓 وأمنية إن 2027 تقرّبك من الماجستير بكل نجاح وتوفيق';party()}};
+
+const W=['بداية موفقة','سعادة تملا أيامك','همّة عالية في مذاكرتك','خبر حلو مستنياه','خطوة كبيرة ناحية الماجستير','راحة بال','إجازة هادية ومريحة','تيسير في كل أمورك','تقدّم واضح في رسالتك','صحة وعافية','رزق واسع وتوفيق','ختام سعيد ونجاح تفتخري بيه'];
+'يناير فبراير مارس أبريل مايو يونيو يوليو أغسطس سبتمبر أكتوبر نوفمبر ديسمبر'.split(' ').forEach((m,i)=>{const b=document.createElement('button');b.textContent=m;b.onclick=()=>{b.className='open';$('#wish').textContent=m+': '+W[i]+' ✨';tone(440+i*40);if(document.querySelectorAll('.open').length===12)party()};$('#months').append(b)});
+
+const Q=['السعادة','النجاح','الماجستير بتفوق','الصحة','راحة البال','التوفيق','تحقيق أحلامك','الخير الكتير'];
+let left=8;Q.forEach((q,i)=>{const b=document.createElement('button');b.className='bal';b.textContent='🎀';b.setAttribute('aria-label','بلونة');b.style.cssText=`background:${C[i%3]};left:${4+(i%4)*24}%;top:${50+(i>3)*140+(i%2)*25}px;animation-delay:-${i*.4}s`;
+b.onclick=()=>{const r=b.getBoundingClientRect();boom(r.x+32,r.y+40,30);tone(900,.1);b.remove();$('#pop').textContent='أتمنى لكِ '+q+' ✨';if(!--left){$('#pop').textContent='فرقعتيهم كلهم! يا رب كل الأمنيات دي تتحقق 🤲';party()}};$('#sky').append(b)});
+
+const L=['مفاجأة حلوة في الطريق 📩','حد هيقولك كلمة تفرحك 🌷','النهارده تستاهلي حلويات 🍰','فكرة في دماغك هتنجح 💡','دعوة قديمة قربت تتحقق 🤲'];
+$('#jar').onclick=e=>{const b=e.currentTarget;b.classList.remove('shake');b.offsetWidth;b.classList.add('shake');tone(700);$('#luck').textContent=pick(L)};
+
+function initScratch(){const c=$('#scratch canvas'),g=c.getContext('2d');c.width=c.clientWidth;c.height=c.clientHeight;g.fillStyle='#ffd166';g.fillRect(0,0,c.width,c.height);g.fillStyle='#1b1040';g.font='700 22px Tajawal';g.textAlign='center';g.fillText('اخربشي هنا بصباعك ✨',c.width/2,c.height/2);
+g.globalCompositeOperation='destination-out';let down=false;
+const rub=e=>{if(!down)return;const r=c.getBoundingClientRect();g.beginPath();g.arc(e.clientX-r.left,e.clientY-r.top,24,0,7);g.fill()};
+c.onpointerdown=e=>{down=true;rub(e)};c.onpointermove=rub;addEventListener('pointerup',()=>down=false)}
+$('#party').onclick=party;
+</script>
+</body>
+</html>
